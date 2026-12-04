@@ -84,10 +84,8 @@ let courtyardGroup = null;
 let updateLayout = null;
 let camera = null;
 
-// IN-MEMORY TEXTURE CACHE
 const textureCache = {};
 
-// PRELOAD IMAGE AND CREATE TEXTURE PROMISE
 const preloadImageAndCreateTexture = (url, scene, targetWidth = 1024) => {
     return new Promise((resolve) => {
         const img = new Image();
@@ -168,7 +166,7 @@ const hideArtworkInfo = () => {
     activeArtwork = null;
 };
 
-// DYNAMIC ARTWORK BINDING & FULL IMAGE PRELOADING SYSTEM
+// Dynamic artwork binding and full image loading
 const loadArtworksFromDatabase = async (scene) => {
     const loadingStatus = document.getElementById("loading-status");
     try {
@@ -186,7 +184,6 @@ const loadArtworksFromDatabase = async (scene) => {
             loadingStatus.textContent = `Ielādē mākslas darbus (0 / ${totalImages})...`;
         }
 
-        // Array of promises for preloading all network images fully
         const imagePromises = artworksData.map(async (data) => {
             const art = BABYLON.MeshBuilder.CreatePlane(data.name, {
                 width: data.width, 
@@ -250,7 +247,7 @@ const createScene = function () {
         }
     };
 
-    // 1. SKYBOX ENVIRONMENT
+    // 1. Skybox
     const skybox = BABYLON.MeshBuilder.CreateBox("skyBox", { size: 500.0 }, scene);
     const skyboxMaterial = new BABYLON.StandardMaterial("skyBoxMat", scene);
     skyboxMaterial.backFaceCulling = false;
