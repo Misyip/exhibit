@@ -1,6 +1,5 @@
 const canvas = document.getElementById("renderCanvas");
 
-// UI HIDE / UNHIDE FUNCTIONS WITH CANVAS FOCUS RESTORATION
 function hideUI() {
     const uiLayer = document.getElementById("ui-layer");
     const showBtn = document.getElementById("ui-show-btn");
@@ -21,7 +20,6 @@ function showUI() {
     }
 }
 
-// DEVICE DETECTION FUNCTION
 function getDeviceType() {
     const ua = navigator.userAgent;
     if (/(tablet|ipad|playbook|silk)|(android(?!.*mobi))/i.test(ua)) {
@@ -33,7 +31,6 @@ function getDeviceType() {
     return "desktop";
 }
 
-// UPDATE UI INSTRUCTIONS AND APPLY DEVICE CSS CLASSES
 function updateUIInstructions() {
     const instructionsDiv = document.getElementById("ui-instructions");
     const uiLayer = document.getElementById("ui-layer");
@@ -71,7 +68,6 @@ window.addEventListener("DOMContentLoaded", updateUIInstructions);
 
 const engine = new BABYLON.Engine(canvas, true);
 
-// UI Modal Elements
 const modal = document.getElementById("info-modal");
 const modalTitle = document.getElementById("modal-title");
 const modalArtist = document.getElementById("modal-artist");
