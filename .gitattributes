@@ -1,0 +1,10 @@
+# Normalize line endings across text files
+* text=auto
+
+# Explicitly classify project source languages for GitHub Linguist
+*.html linguist-language=HTML linguist-detectable=true
+*.css  linguist-language=CSS  linguist-detectable=true
+*.js   linguist-language=JavaScript linguist-detectable=true
+
+# Exclude vendored third-party libraries (e.g., A-Frame / MindAR) from language stats
+lib/** linguist-vendored
